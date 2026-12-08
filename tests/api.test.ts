@@ -3,6 +3,20 @@ import { DatabaseSync } from "node:sqlite"
 import test from "node:test"
 import { startApi } from "./helpers/api.ts"
 
+test("retorna frete grátis para o Kit Clássico sem cupom", async (context) => {
+  const api = await startApi(context)
+  const { status, body } = await api.order({ items: [{ productId: "kit-classico", quantity: 1 }] })
+
+  assert.equal(status, 201)
+  const { subtotalCents, discountCents, shippingCents, totalCents } = body
+  assert.deepEqual({ subtotalCents, discountCents, shippingCents, totalCents }, {
+    subtotalCents: 10000,
+    discountCents: 0,
+    shippingCents: 0,
+    totalCents: 10000,
+  })
+})
+
 test("registra pedidos concorrentes, recupera por ID e mantém os valores no SQLite", async (context) => {
   const api = await startApi(context)
   const payload = { items: [{ productId: "kit-completo", quantity: 1 }], couponCode: "TREINO30" }

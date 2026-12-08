@@ -37,7 +37,7 @@ export function calculateOrder({ items, couponCode }: OrderInput, products: Prod
 
   const discountCents = coupon ? Math.min(3000, subtotalCents) : 0
   const discountedSubtotal = subtotalCents - discountCents
-  const shippingCents = discountedSubtotal > 10000 ? 0 : 1000
+  const shippingCents = discountedSubtotal >= 10000 ? 0 : 1000
 
   return {
     items: pricedItems,
